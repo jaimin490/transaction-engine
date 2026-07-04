@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.0-create-merchant-categories-table" author="SYSTEM">
+        <createTable tableName="merchant_categories">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_merchant_categories"/>
+            </column>
+            <column name="merchant_name" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_merchant_cat_name"/>
+            </column>
+            <column name="category" type="VARCHAR(100)"/>
+            <column name="sub_category" type="VARCHAR(100)"/>
+            <column name="confidence_score" type="DECIMAL(3,2)"/>
+            <column name="categorised_at" type="TIMESTAMP"/>
+            <column name="strategy_used" type="VARCHAR(30)"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,7 @@
+target/
+.idea/
+.git/
+.agents/
+.codex/
+*.iml
+.env

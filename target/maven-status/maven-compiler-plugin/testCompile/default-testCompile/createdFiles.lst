@@ -1,0 +1,3 @@
+com\txnengine\integration\TransactionFlowIntegrationTest.class
+com\txnengine\service\TransactionServiceTest.class
+com\txnengine\service\CategorizationServiceTest.class

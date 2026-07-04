@@ -1,0 +1,46 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: transaction-categorisation-engine
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/transaction_engine?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+categorization:
+  fallback:
+    enabled: ${CATEGORIZATION_FALLBACK_ENABLED:true}
+  thread-pool:
+    core-size: 5
+    max-size: 10
+    queue-capacity: 100
+  llm:
+    api-key: AQ.Ab8RN6LOPKW3ZWUEQVZsw7LCYl1zvX4Pc_GbmJ2r8OjdvtJsjw
+    model: ${GEMINI_MODEL:gemini-3.5-flash}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/models}
+    timeout-seconds: 15
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: test
+  liquibase:
+    enabled: true
+categorization:
+  fallback:
+    enabled: false

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.0-create-category-rules-table" author="SYSTEM">
+        <createTable tableName="category_rules">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_category_rules"/>
+            </column>
+            <column name="keyword" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sub_category" type="VARCHAR(100)"/>
+            <column name="priority" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+
+        <createIndex indexName="idx_rules_active_priority" tableName="category_rules">
+            <column name="is_active"/>
+            <column name="priority"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="1.0-seed-category-rules" author="SYSTEM">
+        <insert tableName="category_rules">
+            <column name="keyword" value="UBER"/>
+            <column name="category" value="Transport"/>
+            <column name="sub_category" value="Rideshare"/>
+            <column name="priority" valueNumeric="1"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="AMAZON"/>
+            <column name="category" value="Shopping"/>
+            <column name="sub_category" value="E-commerce"/>
+            <column name="priority" valueNumeric="2"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="NETFLIX"/>
+            <column name="category" value="Entertainment"/>
+            <column name="sub_category" value="Subscriptions"/>
+            <column name="priority" valueNumeric="1"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="STARBUCKS"/>
+            <column name="category" value="Food &amp; Dining"/>
+            <column name="sub_category" value="Coffee Shop"/>
+            <column name="priority" valueNumeric="1"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="SPOTIFY"/>
+            <column name="category" value="Entertainment"/>
+            <column name="sub_category" value="Subscriptions"/>
+            <column name="priority" valueNumeric="2"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="WALMART"/>
+            <column name="category" value="Shopping"/>
+            <column name="sub_category" value="Groceries"/>
+            <column name="priority" valueNumeric="3"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="TARGET"/>
+            <column name="category" value="Shopping"/>
+            <column name="sub_category" value="Groceries"/>
+            <column name="priority" valueNumeric="3"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="MCDONALD"/>
+            <column name="category" value="Food &amp; Dining"/>
+            <column name="sub_category" value="Fast Food"/>
+            <column name="priority" valueNumeric="2"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="AIRBNB"/>
+            <column name="category" value="Travel"/>
+            <column name="sub_category" value="Lodging"/>
+            <column name="priority" valueNumeric="1"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category_rules">
+            <column name="keyword" value="SHELL"/>
+            <column name="category" value="Transport"/>
+            <column name="sub_category" value="Fuel"/>
+            <column name="priority" valueNumeric="1"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
