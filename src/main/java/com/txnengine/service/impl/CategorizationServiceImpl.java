@@ -6,8 +6,7 @@ import com.txnengine.repository.MerchantCategoryRepository;
 import com.txnengine.service.CategorizationService;
 import com.txnengine.strategy.CategorizationStrategy;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,11 +14,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CategorizationServiceImpl implements CategorizationService {
-
-      private static final Logger log = LoggerFactory.getLogger(CategorizationServiceImpl.class);
 
       private final List<CategorizationStrategy> strategies;
       private final MerchantCategoryRepository merchantCategoryRepository;

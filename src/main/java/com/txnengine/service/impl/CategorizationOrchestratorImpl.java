@@ -4,18 +4,16 @@ import com.txnengine.repository.TransactionRepository;
 import com.txnengine.service.CategorizationOrchestrator;
 import com.txnengine.service.CategorizationService;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CategorizationOrchestratorImpl implements CategorizationOrchestrator {
-
-    private static final Logger log = LoggerFactory.getLogger(CategorizationOrchestratorImpl.class);
 
     private final TransactionRepository transactionRepository;
     private final CategorizationService categorizationService;
@@ -25,14 +23,14 @@ public class CategorizationOrchestratorImpl implements CategorizationOrchestrato
     public void triggerCategorization() {
         log.info("Starting background async transaction categorization job...");
 
-        List<String> uncategorisedMerchants = transactionRepository.findUncategorisedMerchants();
-        int total = uncategorisedMerchants.size();
+        List<String> uncategorizedMerchants = transactionRepository.findUncategorisedMerchants();
+        int total = uncategorizedMerchants.size();
         int succeeded = 0;
         int failed = 0;
 
-        log.info("Found {} uncategorised merchants to process.", total);
+        log.info("Found {} uncategorized merchants to process.", total);
 
-        for (String merchant : uncategorisedMerchants) {
+        for (String merchant : uncategorizedMerchants) {
             try {
                 categorizationService.categorizeMerchant(merchant);
                 succeeded++;
